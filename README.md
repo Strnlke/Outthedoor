@@ -1,0 +1,20 @@
+# Out the Door · v1.0
+Mobile-first local-only morning accountability tracker. No dependencies, build step, accounts, analytics or cloud database.
+
+## GitHub Pages setup
+1. Create a public repository named `Out-the-Door` (or any name).
+2. Extract the ZIP. Upload all files directly to the root of the repository (index.html should be at the root). Commit.
+3. Settings → Pages → Build and deployment → Deploy from a branch → `main` → `/ (root)` → Save.
+4. Open the Pages URL shown by GitHub on your Android phone. In Chrome, menu → Install app / Add to Home screen. First load must be online. The service worker caches the app for offline use.
+
+## Daily use
+Use the native time picker or tap Now for wake, departure and arrival (never while driving). Mark shower and teeth. Every completed change saves to IndexedDB automatically. Mark days off explicitly. History allows edits and date navigation. Progress displays weekly totals, averages, streaks and a departure trend.
+
+## Data and assumptions
+- Dec 15, 2026 is the baseline date. Import the separately provided private backup from Settings if desired. Scoring begins Dec 16. Never upload the private backup to GitHub.
+- Shower schedule defaults to Dec 15 as an off day; correct the reference in Settings if needed. Alternates calendar days including weekends.
+- Scores: through 6:50 +5; through 7:00 +4; through 7:10 +2; through 7:20 zero; later −1. No departure or day off = no score. Hygiene separate.
+- Past unlogged weekdays break streaks but receive no points penalty. Off days and unlogged weekends skipped. Weekly maximum based on logged scored days.
+- Code is public, but records are not uploaded. IndexedDB is browser/origin-specific. Changing device/browser/site origin or clearing site data can erase access. Keep JSON backups. Excel export is for analysis, not restore. Restore validates the backup and replaces existing data after confirmation.
+- Use one device/browser at a time. Avoid concurrent edits in multiple tabs. Protected storage can be requested but is not guaranteed.
+- For updates, keep the same Pages URL and IndexedDB name; increment cache version in sw.js. Never commit personal backups to GitHub.
