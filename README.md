@@ -1,18 +1,44 @@
-# Out the Door v1.4.0 — Chaos Control
+# Out the Door v1.5.0 — A Little World
+
+Deploy all nine files to the existing GitHub Pages repository root. Export a JSON backup before updating. Use Settings > App updates > Check for updates after deployment. Do not clear browser data or change the site URL.
+
+## New in v1.5
+- Little Builder now lives directly on the bottom of Check-in, with transparent scenery. The skyscraper grows to the height of the scrollable Check-in content, behind the usable controls. No builder card on Shop.
+- Construction uses a separate saved start timestamp; older purchases migrate from their original purchase timestamp. The two-hour clock runs while the app is closed.
+- Tornado, tsunami, earthquake and Crumb Attack damage construction when triggered on Check-in. Unfinished projects restart the same building at no additional charge. Completed structures are retired permanently on destruction and the worker leaves; a new project requires a new purchase (1 point or free in testing). Tapping a completed structure demolishes it without a separate charge. Other tabs do not damage the building. Non-destructive effects leave it alone. Visible debris lasts several seconds.
+- Crumb and Zoey visit the construction site, sit or nap, and occasionally knock it down. Only one visits at a time; visits happen while Check-in is open, with a small chance of destruction and a five-minute grace period for newly completed buildings. Full app-wide roaming pet rentals remain a future feature. Cat encounters do not consume points.
+- Two new secret building designs join the existing pool, with weighted rarity and no immediate repeat. 45 fresh commentary lines have been added across all scoring tiers and voices. Future feature releases should expand both pools without revealing the surprises.
+- Existing check-ins, rental entitlements, purchase ledger, scores and testing preferences are preserved. Construction lifecycle fields are included in JSON backup. Use v1.5 or later to restore a v1.5 backup without losing the new construction fields.
+
+## v1.5 QA
+JavaScript syntax and desktop Chromium interface tests with simulated saves and elapsed time passed: all seven building artwork types, v1.4.1 ledger migration, progress and state reload, storm destruction and aftermath, skyscraper height, completed tap demolition, cat rendering and cat demolition, off-tab safety, repurchase guard and point charge, and simulated failed-save rollback. No uncaught browser errors in these tests. Actual Android PWA appearance, audio, IndexedDB persistence and deployed service-worker upgrade are not verified by this test. Random cat timing and the two-hour duration were simulated rather than observed in real time.
+
+---
+
+# Out the Door v1.4.1 — Chaos & Construction
 
 Deploy all nine files in this archive to the same GitHub Pages repository root. Export a JSON backup before updating. Use Settings > App updates > Check for updates after deployment. Do not clear browser data or change the site URL. No private records are included in this archive.
 
+## New in v1.4.1
+- Unlimited Chaos Control: free in testing, one point per use in paid mode, with the normal balance guard. Old consumable history is retained; backups with more than five entries per day now validate.
+- Destructive effects have a 3.5-second aftermath stage with broken interface pieces, or black plate shards for Crumb Attack. Skip restores immediately. Disco and fireworks retain their original timing.
+- Little Builder: choose the construction reward in Chaos Control. One point (free in testing) starts one random cottage, skyscraper, lighthouse, cabin or workshop. The builder walks and hammers in a collapsible scene on Check-in and Shop; progress uses elapsed wall-clock time over two hours. Closing the app does not pause construction. The completed building remains visible until the next project. Only one project may run at once; consecutive building types differ. The project is saved in the existing local ledger and included in JSON backup.
+- More hidden commentary lines.
+- Same IndexedDB database, version-1 backup format, scoring, and existing rental entitlements. Backups containing new rewards or more than five daily uses require v1.4.1 or later.
+
 ## New in v1.4
-- Floating lightning button opens Chaos Control on any tab. Ten one-shot effects: Tornado, Tsunami, Earthquake, Alien Invasion, System Failure, Crumb Attack, Gravity Failure, Disco Fever, Fireworks, Revenge on Claire. Each costs 1 point in paid mode or 0 in test mode. Five uses total per local calendar day, including test uses; no overlapping effects. A successful save records the purchase before playing. Effects last 5–6.5 seconds and may be skipped; they never alter check-in fields. Reduced-motion preference substitutes a brief static announcement. Optional consumable sounds default off; share the volume setting.
+- Floating lightning button opens Chaos Control on any tab. Ten one-shot effects: Tornado, Tsunami, Earthquake, Alien Invasion, System Failure, Crumb Attack, Gravity Failure, Disco Fever, Fireworks, Revenge on Claire. Each costs 1 point in paid mode or 0 in test mode. No daily use limit in either mode; no overlapping short effects. A successful save records the purchase before playing. Effects last 5–6.5 seconds; destructive effects add a 3.5-second aftermath with visible rubble. All may be skipped; they never alter check-in fields. Reduced-motion preference substitutes a brief static announcement. Optional consumable sounds default off; share the volume setting.
 - A local consumable ledger tracks dates, costs and daily use; spending does not alter performance points. Ledger survives reload and is included in backups. Old backups default to an empty ledger. Restoring an older backup replaces the ledger along with other saved state.
 - Retro intro now features an original wilted flower with falling dew. Both startup melodies extended to roughly 2.8 seconds; sounds still default off. Startup sounds can play independently of intro animations.
 - Clear all check-in fields clears only the selected day's times/hygiene after confirmation, including the baseline if explicitly selected. Day type, other days and purchases remain. Clearing a scored departure changes earned points, so the wallet can become negative if points were already spent.
-- Clear all features pauses equipped rentals without removing entitlements or changing expiry. Reset shop testing deletes only free trial rentals; paid purchases, consumable spending and the daily cap are retained.
+- Clear all features pauses equipped rentals without removing entitlements or changing expiry. Reset shop testing deletes only free trial rentals; paid purchases and consumable spending are retained.
 - New theme-aware commentary popup appears when a workday check-in transitions to complete. It fades after six seconds, can be dismissed, and remains readable on the check-in page. Claire’s Silence suppresses it. New dialogue is not listed here.
 - v1.3.1 legacy rental compatibility retained. No database name or schema version change. Existing records, settings and rental histories remain supported.
 
 ## Verification
-JavaScript syntax checked. Desktop Chromium interface smoke tests using injected HTML/CSS/JS and a mocked save function exercised all ten effects and early cleanup, legacy rental validation, cap and paid balance accounting, simulated state reload, Retro intro, clear features, clear check-in and commentary. Local HTTP/file navigation was blocked by the environment; real IndexedDB/service-worker updates, Android audio and mobile animation quality still require device QA. 
+v1.4.1 QA: JavaScript syntax checked. Desktop Chromium with simulated saves passed ten consecutive activations, backup validation above the old cap, earthquake aftermath hold and auto-restore, one active construction limit, simulated halfway/completion and reload, and paid point deduction. No uncaught page errors in these tests. Two-hour wall-clock duration was tested by changing the saved timestamp, not by waiting two hours. Actual Android PWA, IndexedDB and service-worker deployment remain device QA tasks.
+
+Earlier v1.4 QA: Desktop Chromium interface smoke tests using injected HTML/CSS/JS and a mocked save function exercised all ten effects and early cleanup, legacy rental validation, cap and paid balance accounting, simulated state reload, Retro intro, clear features, clear check-in and commentary. Local HTTP/file navigation was blocked by the environment; real IndexedDB/service-worker updates, Android audio and mobile animation quality still require device QA. 
 
 # Out the Door v1.3.1 — compatibility hotfix
 
