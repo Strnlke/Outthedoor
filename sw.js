@@ -1,5 +1,5 @@
-const CACHE='out-the-door-v1.2.0';
-const ASSETS=['./','./index.html','./style.css','./app.js','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+const CACHE='out-the-door-v1.3.0';
+const ASSETS=['./','./index.html','./style.css','./app.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./version.json'];
 self.addEventListener('install',e=>{e.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(ASSETS.map(a=>new Request(a,{cache:'reload'})));await self.skipWaiting()})())});
 self.addEventListener('activate',e=>{e.waitUntil((async()=>{const keys=await caches.keys();await Promise.all(keys.filter(k=>k.startsWith('out-the-door-')&&k!==CACHE).map(k=>caches.delete(k)));await self.clients.claim()})())});
 self.addEventListener('fetch',e=>{const req=e.request;if(req.method!=='GET'||!req.url.startsWith(self.registration.scope))return;const url=new URL(req.url);if(url.pathname===new URL('version.json',self.registration.scope).pathname){e.respondWith(fetch(req,{cache:'no-store'}));return}e.respondWith((async()=>{try{const res=await fetch(req,{cache:'no-cache'});if(res.ok&&url.origin===location.origin){const c=await caches.open(CACHE);const key=req.mode==='navigate'?new URL('index.html',self.registration.scope).href:req;try{await c.put(key,res.clone())}catch{}}return res}catch{const c=await caches.open(CACHE);return await c.match(req)||(req.mode==='navigate'?await c.match('./index.html'):undefined)||Response.error()}})())});
