@@ -1,3 +1,9 @@
+# Out the Door v1.3.1 — compatibility hotfix
+
+Fixes v1.3 rejecting valid v1.2 Budget Cuts rentals during database loading. Retired rental IDs remain valid in history; active Budget Cuts rentals unlock the renamed Retro Edition without a new charge or reset of expiry. Existing original Retro rentals also unlock Retro Edition. Where both are active, access lasts until the later expiry. Historical costs and durations are preserved. The shop still has six visible rewards. No database name or version change. All v1.3 features remain. Free 24-hour testing mode is unchanged.
+
+Deploy all nine files at the root of the existing GitHub Pages repository. Once deployed, Settings > Check for updates; if necessary close/reopen or reload online. Do not clear site data or restore a blank export from the broken version. If the saved data cannot be opened, backup export is blocked to avoid a misleading blank backup.
+
 # Out the Door · v1.2
 Mobile-first local-only morning accountability tracker. No dependencies, build step, accounts, analytics or cloud database.
 
