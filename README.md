@@ -1,4 +1,4 @@
-# Out the Door · v1.0
+# Out the Door · v1.1
 Mobile-first local-only morning accountability tracker. No dependencies, build step, accounts, analytics or cloud database.
 
 ## GitHub Pages setup
@@ -18,3 +18,6 @@ Use the native time picker or tap Now for wake, departure and arrival (never whi
 - Code is public, but records are not uploaded. IndexedDB is browser/origin-specific. Changing device/browser/site origin or clearing site data can erase access. Keep JSON backups. Excel export is for analysis, not restore. Restore validates the backup and replaces existing data after confirmation.
 - Use one device/browser at a time. Avoid concurrent edits in multiple tabs. Protected storage can be requested but is not guaranteed.
 - For updates, keep the same Pages URL and IndexedDB name; increment cache version in sw.js. Never commit personal backups to GitHub.
+
+## Manual update checks (v1.1)
+Settings → App updates → Check for updates. If a newer release is found, tap Update; the app saves your data, refreshes the service worker and reloads. No reinstall needed. The version check requires internet and bypasses offline caches. For each future release, bump APP_VERSION in app.js, the version in version.json and the CACHE in sw.js together; commit the full release at once. Keep the same site origin and database.
