@@ -1,3 +1,19 @@
+# Out the Door v1.4.0 — Chaos Control
+
+Deploy all nine files in this archive to the same GitHub Pages repository root. Export a JSON backup before updating. Use Settings > App updates > Check for updates after deployment. Do not clear browser data or change the site URL. No private records are included in this archive.
+
+## New in v1.4
+- Floating lightning button opens Chaos Control on any tab. Ten one-shot effects: Tornado, Tsunami, Earthquake, Alien Invasion, System Failure, Crumb Attack, Gravity Failure, Disco Fever, Fireworks, Revenge on Claire. Each costs 1 point in paid mode or 0 in test mode. Five uses total per local calendar day, including test uses; no overlapping effects. A successful save records the purchase before playing. Effects last 5–6.5 seconds and may be skipped; they never alter check-in fields. Reduced-motion preference substitutes a brief static announcement. Optional consumable sounds default off; share the volume setting.
+- A local consumable ledger tracks dates, costs and daily use; spending does not alter performance points. Ledger survives reload and is included in backups. Old backups default to an empty ledger. Restoring an older backup replaces the ledger along with other saved state.
+- Retro intro now features an original wilted flower with falling dew. Both startup melodies extended to roughly 2.8 seconds; sounds still default off. Startup sounds can play independently of intro animations.
+- Clear all check-in fields clears only the selected day's times/hygiene after confirmation, including the baseline if explicitly selected. Day type, other days and purchases remain. Clearing a scored departure changes earned points, so the wallet can become negative if points were already spent.
+- Clear all features pauses equipped rentals without removing entitlements or changing expiry. Reset shop testing deletes only free trial rentals; paid purchases, consumable spending and the daily cap are retained.
+- New theme-aware commentary popup appears when a workday check-in transitions to complete. It fades after six seconds, can be dismissed, and remains readable on the check-in page. Claire’s Silence suppresses it. New dialogue is not listed here.
+- v1.3.1 legacy rental compatibility retained. No database name or schema version change. Existing records, settings and rental histories remain supported.
+
+## Verification
+JavaScript syntax checked. Desktop Chromium interface smoke tests using injected HTML/CSS/JS and a mocked save function exercised all ten effects and early cleanup, legacy rental validation, cap and paid balance accounting, simulated state reload, Retro intro, clear features, clear check-in and commentary. Local HTTP/file navigation was blocked by the environment; real IndexedDB/service-worker updates, Android audio and mobile animation quality still require device QA. 
+
 # Out the Door v1.3.1 — compatibility hotfix
 
 Fixes v1.3 rejecting valid v1.2 Budget Cuts rentals during database loading. Retired rental IDs remain valid in history; active Budget Cuts rentals unlock the renamed Retro Edition without a new charge or reset of expiry. Existing original Retro rentals also unlock Retro Edition. Where both are active, access lasts until the later expiry. Historical costs and durations are preserved. The shop still has six visible rewards. No database name or version change. All v1.3 features remain. Free 24-hour testing mode is unchanged.
