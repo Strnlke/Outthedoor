@@ -1,3 +1,17 @@
+# Out the Door v1.6.0 — Interactive aftermath
+
+**Upgrade:** back up your JSON first, replace all nine files in the existing GitHub Pages repository, then check for updates. The local database name and schema version are unchanged. Existing v1.x records, rentals (including legacy Budget Cuts), and consumables are supported.
+
+- Chaos duration selector: 1 point / 1 minute; 10 points / 10 minutes; 20 points / until Rebuild or a new app session. No daily cap; testing remains free. The countdown starts after the effect animation (approximately five to seven seconds). Rebuild is always available and does not refund points. Timed sessions reconstruct the wreckage from the saved deadline on reopening; unlimited sessions end on a fresh load. Individual debris positions are not saved.
+- Wreckage contains inert visual clones of actual UI components. Drag and throw them with touch or mouse; gravity, approximate collisions and friction run locally during the aftermath. Motion sensors and earthquake vibration are optional; hardware support depends on browser/device settings. Theme and disaster sounds remain off by default.
+- Bob is faceless and wordless. His disaster reactions vary by construction progress. He can be dragged; he calls his family and holds a photo, drops them on strong tilts or shakes and searches for them. When the app is restored he lands at the construction site or leaves if the finished building was lost.
+- Tip Bob once per point for ten minutes off construction, up to ten tips per project (20 minutes minimum project duration). Tips are free in testing, persist locally and survive unfinished-project destruction. Weather and Crumb Attack from Check-in still damage construction. Unfinished projects restart at app restoration with the same structure; completed ones require a new purchase.
+- Construction-site cats disappear during chaos and return if the building remains; full-page roaming cats are not implemented. Skyscraper construction grows from the base. Two new surprise buildings and 45 new commentary lines.
+
+**QA:** desktop Chromium with injected HTML/CSS/JS and simulated storage: tested real pointer dragging, synthetic sensor events, timed restoration, build tips and demolition, and save validation. Direct page navigation was blocked, so actual Android PWA/IndexedDB persistence, service worker update, vibration, real sensors, and performance remain device QA.
+
+---
+
 # Out the Door v1.5.0 — A Little World
 
 Deploy all nine files to the existing GitHub Pages repository root. Export a JSON backup before updating. Use Settings > App updates > Check for updates after deployment. Do not clear browser data or change the site URL.
