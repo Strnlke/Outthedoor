@@ -1,3 +1,23 @@
+# Out the Door v1.8.0 — Neighborhood & impact refinement
+
+## Install
+Export a JSON backup from the existing installed app, then upload all nine files to the same GitHub Pages repository. Do not clear browser data or reinstall. After deployment, use Settings → Check for updates. The existing IndexedDB name, backup schema version, rental history and scoring rules are retained.
+
+## Changes
+- Crumb follows a randomized route; only buttons contacted by his body detach. Fireworks use localized, timed explosions. The rest of the interface remains visually intact. Claire has a visible, randomized dialogue and impact vibration. Haptics respect the existing setting.
+- Damaged buttons can dangle, sway, spark, or be pulled free. Building fragments use cropped sections of the actual artwork. Finished structures still require a new purchase after demolition; incomplete projects restart with their purchased speed improvements. Rebuilding animates interface pieces home.
+- Black Hole, Wrecking Ball, Deep Freeze and Industrial Magnet are new destruction effects. They use the existing 1/10/20-point tiers and free testing mode. Touch interactions work independently of motion sensor permission.
+- Bob’s Day Off costs five points (free in testing) and pauses an active construction project for one hour. The construction timer, including the break, is stored locally.
+- Ambient activity defaults to Low, and can be disabled or adjusted in Settings. Aaron, Geoff, Ace, Zira, Crumb, Zoey, Bob and assorted pedestrians/cyclists make occasional non-interactive appearances. Character artwork is deliberately stylized rather than a verified likeness. Bob’s fictional vehicle progression follows cumulative tips; an occasional simulated loss resets that progression only, never the user's wallet. A new project has an arrival sequence, and active Bob cannot appear as a random ambient pedestrian. Ambient characters evacuate at the start of destruction. Existing construction-site cat visits remain separate.
+- Two new secret structures and 45 new commentary messages. No spoilers.
+
+## QA and limitations
+Desktop Chromium smoke tests use in-memory storage and simulated elapsed time. Physical Android haptics, motion handling, actual IndexedDB persistence and GitHub deployment require device QA. The unchanged portions of a partially destroyed UI remain visually intact, but check-in editing remains paused until Rebuild. Individual positions of debris are not serialized; timed aftermaths reconstruct from saved event metadata. Ambient animations and soft-body / rigid-body effects are stylized approximations. The more elaborate rare repair gag and additional character-specific idle interactions are not included in this build.
+
+---
+
+Previous release documentation follows for reference.
+
 # Out the Door v1.7.0 — Animation and physics refinement
 
 Upgrade: export a JSON backup, upload all nine files to the existing GitHub Pages repository, then check for updates. The IndexedDB database name and saved schema remain unchanged. No personal data is included in this package.
