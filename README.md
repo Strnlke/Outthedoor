@@ -1,4 +1,4 @@
-# Out the Door · v1.1
+# Out the Door · v1.2
 Mobile-first local-only morning accountability tracker. No dependencies, build step, accounts, analytics or cloud database.
 
 ## GitHub Pages setup
@@ -21,3 +21,6 @@ Use the native time picker or tap Now for wake, departure and arrival (never whi
 
 ## Manual update checks (v1.1)
 Settings → App updates → Check for updates. If a newer release is found, tap Update; the app saves your data, refreshes the service worker and reloads. No reinstall needed. The version check requires internet and bypasses offline caches. For each future release, bump APP_VERSION in app.js, the version in version.json and the CACHE in sw.js together; commit the full release at once. Keep the same site origin and database.
+
+## Feature Shop (v1.2)
+Seven working rewards. Test mode is on by default (toggle in Settings). Each free activation lasts 24 hours and can be renewed after expiry without deducting points. Turning test mode off does not end an active trial. Paid rentals use earned scores minus costs; wallet may go negative if missed goals or later edits reduce earned points. No spending beyond balance; baseline and days off excluded. One equipped theme and voice at a time; pause or switch from the Shop, with expiry unchanged. Confetti on an on-time departure recorded for today, or via preview in Shop. Commentary appears after arrival on logged workdays. Rentals and test settings autosave in the existing IndexedDB record and are included in JSON backup/restore. Older backups without shop data remain valid; restoring replaces shop data too. Roaming pets and arcade are not implemented in this release.
