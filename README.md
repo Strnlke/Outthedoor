@@ -1,3 +1,15 @@
+# Out the Door v1.7.0 — Animation and physics refinement
+
+Upgrade: export a JSON backup, upload all nine files to the existing GitHub Pages repository, then check for updates. The IndexedDB database name and saved schema remain unchanged. No personal data is included in this package.
+
+- One continuous scene: visible UI elements are cloned at their measured screen positions and dimensions before the live controls are hidden. The clones move into the debris pile rather than spawning a separate pile. Event-specific force patterns drive the same physics scene. Only visible elements are captured; after a reload the timed aftermath is reconstructed, not restored pixel-for-pixel.
+- Earthquake and Revenge on Claire use shaking and collapse; tornado uses a vortex; tsunami sweeps elements sideways; alien and gravity lift them; Crumb and fireworks impart local impulses. Disco uses flexible-looking CSS deformation and a reverse reassembly animation, not a full soft-body solver. System Failure progressively removes controls and displays a fictional black/green terminal with randomized in-universe messages. No external data, network requests, or real family information are accessed by the effect.
+- Bob remains faceless and wordless. Separate shoulders, elbows, hips, knees, torso and head move with spring-smoothed procedural poses responsive to motion and drag. This is an approximation of ragdoll behavior rather than a fully constrained multi-body physics engine. Worksite limbs now animate separately. Existing phone/photo, tips, construction lifecycle, cat behavior and motion settings remain.
+- All existing prices, tiers, timers and free testing remain. Two new surprise structures and 45 new dialogue lines are included.
+- QA: JavaScript syntax passed. Desktop Chromium with injected HTML/CSS/JS and simulated storage passed all ten launch/rebuild smoke tests; full initial-to-aftermath sequences exercised for earthquake, disco and system failure; changing Bob joint transforms, a pointer drag, terminal replacement, Disco deformation and backup validation checked. No uncaught browser errors in these runs. Real Android frame rate, appearance of the handoff across themes, sensors/vibration, actual IndexedDB and deployment are not verified in this release. Existing user-tested sensor and vibration logic was retained.
+
+---
+
 # Out the Door v1.6.0 — Interactive aftermath
 
 **Upgrade:** back up your JSON first, replace all nine files in the existing GitHub Pages repository, then check for updates. The local database name and schema version are unchanged. Existing v1.x records, rentals (including legacy Budget Cuts), and consumables are supported.
