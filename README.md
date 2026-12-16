@@ -1,4 +1,6 @@
-# Out the Door v2.0.1 — audio, vacuum and Meet Bob hotfix
+# Out the Door v2.0.2 — cleanup and organization hotfix
+
+## Previous release: v2.0.1 — audio, vacuum and Meet Bob hotfix
 
 Recovered from the complete v2.0 release ZIP; deploy all nine files at the root of the same GitHub Pages repository. Keep the database name, browser/site origin, and schema version unchanged. Back up from Settings before deployment. The feature-cycle ID is still 2.0, so the free new themes and QA previews remain available. No changes to scoring, Morning Time Study, existing rental prices, or disaster catalog.
 
@@ -208,3 +210,11 @@ Deploy all nine files over the v1.9.4 release. Back up real records before repla
 - Two secret structures and 45 additional commentary lines added; no spoilers.
 
 Testing: JavaScript syntax checks and rendered Chromium tests using simulated IndexedDB calls passed the retired-checkpoint migration, historical snapshot preservation, positive achievement point and profile, free theme activation, QA isolation, vacuum persistence/exit, and continuous worker movement. Direct navigation was blocked by the browser environment, so service-worker update, real storage persistence, actual audio autoplay, Android vibration and touch performance require device QA. The startup sale animation and character reach are simplified; verify on the device. No new disaster types. Do not retire the time study until final export is confirmed.
+
+## v2.0.2 — Cleanup and organization hotfix
+- Vacuum incident now advances one phase per animation frame, with independent timing. The same nozzle, canister and hose remain visible after manual cleaning, through Bob's approach, pickup and continuous exit. Test scenes do not add inventory or earnings. An explicit preview close, destructive event or viewport-width change can still cancel a scene.
+- Bob wears his recognizable orange work shirt and yellow hard hat at the stand and uses the same walking artwork as cleanup. Gambling losses are under Personal finances, with construction statistics separate from vacuum sales.
+- Startup audio uses the existing Theme / startup sounds setting; blocked audio is skipped without a prompt or delayed playback.
+- Check-in has a compact available-points indicator; departure score remains unchanged.
+- Shop and Settings now have category pages. Existing controls, rewards, prices, history, local storage and feature-cycle preview permissions are retained. Developer Mode is still accessed by tapping the installed version seven times under Settings > About Out the Door.
+- Morning Time Study remains available; its export can also be reached from Data & Backups.
