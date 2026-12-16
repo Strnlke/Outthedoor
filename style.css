@@ -97,3 +97,70 @@ body[data-reward-theme=azure]{color-scheme:dark;--bg:#080e22;--surface:#101b35;-
 .boot-azure{background:radial-gradient(ellipse at 50% 65%,#172956,#090e27 45%,#02030a 85%);color:#c9d9ff}.azure-floor{position:absolute;left:-50%;right:-50%;height:180%;bottom:-120%;background:linear-gradient(#3b7fb72b 1px,transparent 1px),linear-gradient(90deg,#3b7fb72b 1px,transparent 1px);background-size:35px 35px;transform:perspective(230px) rotateX(57deg)}.azure-towers{position:absolute;left:8%;right:8%;bottom:26%;display:flex;align-items:flex-end;justify-content:space-between;gap:5px}.azure-towers i{width:clamp(10px,5vw,35px);background:linear-gradient(110deg,#18283f,#253d68 50%,#10192d 51%);border-top:1px solid #7794d5;box-shadow:2px -1px 14px #6377ed15;transform-origin:bottom;animation:azure-rise 1.5s ease-out var(--delay) both}.azure-orbit{position:absolute;width:160px;height:160px;left:50%;top:43%;margin:-80px;animation:azure-spin 3.4s linear both}.azure-orbit i{position:absolute;inset:0}.azure-orbit i:after{content:'';display:block;width:5px;height:5px;background:#b8d1ff;box-shadow:0 0 12px 4px #7ca7ff;border-radius:50%;margin:auto}.boot204-name{position:absolute;top:35%;left:0;right:0;text-align:center;animation:boot204-title 2.8s .4s both}.boot204-name h2{font-size:clamp(24px,6vw,42px);letter-spacing:5px;font-weight:300}.boot204-name p{font-size:11px;letter-spacing:6px}.boot-blocky{background:linear-gradient(#8bb9d6,#bfd8e4);color:#f0ead6}.boot-blocky .boot204-name{top:19%;text-shadow:3px 4px #3c4934,-1px -1px #46563b;animation:boot204-title 2.8s .4s steps(4,end) both}.boot-blocky .boot204-name h2{font-weight:950;letter-spacing:2px}.block-cloud{position:absolute;width:38px;height:14px;background:#eaf3f3;box-shadow:12px -10px #eaf3f3,36px 0 #eaf3f3,48px 6px #eaf3f3;animation:block-cloud 3.4s linear both}.block-cloud.one{left:10%;top:40%}.block-cloud.two{left:65%;top:48%}.block-land{position:absolute;left:50%;top:58%;width:260px;height:135px;transform:translateX(-50%) scale(1.1)}.block-land i{position:absolute;width:40px;height:42px;background:repeating-linear-gradient(0deg,#825534 0 7px,#8d603d 7px 14px);border-top:9px solid #6c963f;box-shadow:inset -8px 0 #0001;animation:block-drop .55s var(--delay) both}.block-land i:before{content:'';position:absolute;top:-21px;left:0;width:40px;height:12px;background:#8eb959;transform:skewX(-40deg);transform-origin:bottom left}.block-land i:after{content:'';position:absolute;left:40px;top:-9px;width:10px;height:42px;background:#62442b;transform:skewY(-50deg);transform-origin:top left;border-top:9px solid #547835}.boot-simple{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;animation:simple-in .6s ease both}.boot-graphite{background:#202327;color:#c6d2df}.boot-evergreen{background:#20392e;color:#b7d5a7}.boot-blueprint{background:#142c49;color:#a1d5f6}.boot-ember{background:#292421;color:#efb080}.simple-mark{font-size:64px;line-height:1.1}.boot-simple h2{font-size:32px}.boot-simple p{letter-spacing:4px;font-size:11px}@keyframes azure-rise{from{transform:scaleY(.02);opacity:0}to{transform:scaleY(1);opacity:.85}}@keyframes azure-spin{0%{transform:rotate(0deg) scale(1.5);opacity:0}30%,90%{opacity:1}100%{transform:rotate(190deg) scale(.1);opacity:0}}@keyframes boot204-title{0%,15%{opacity:0;transform:scale(1.07)}40%,100%{opacity:1;transform:scale(1)}}@keyframes block-drop{0%{transform:translateY(-230px);opacity:0}25%{opacity:1}85%{transform:translateY(3px)}100%{transform:translateY(0);opacity:1}}@keyframes block-cloud{from{transform:translateX(-20px)}to{transform:translateX(25px)}}@keyframes simple-in{from{opacity:0;transform:scale(1.02)}to{opacity:1;transform:scale(1)}}
 /* Clip the scene's overflow, not the character art itself. */
 .ambient-actor{contain:layout style}.church-wave [data-joint="rArm"],.church-wave .walk-arm.near{animation:church-wave 1.2s ease-in-out 4!important;transform-origin:top center}@keyframes church-wave{0%,100%{rotate:0deg}30%,65%{rotate:-100deg}45%,80%{rotate:-68deg}}
+
+/* v2.0.5 — Azure-only visual polish. The actual layout and controls stay in place. */
+body[data-reward-theme=azure]{
+ color-scheme:dark;
+ --bg:#090a0f;--surface:#151820;--surface2:#1a1e29;--text:#edf0f6;--muted:#aab3c2;
+ --line:#3a414f;--accent:#d5def0;--ink:#141922;--bad:#ffaca7;--warn:#f1d49c;
+ --shadow:#0003;--radius:7px;--btnradius:5px;
+ font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+ background:radial-gradient(ellipse at 15% 43%,#24263355,transparent 70%),#090a0f;
+ isolation:isolate;
+}
+/* Fixed decorative layers are wider than the viewport and clipped by the root.
+   Overscan ensures the ribbons reach both screen edges throughout the drift. */
+body[data-reward-theme=azure]::before,
+body[data-reward-theme=azure]::after{
+ content:"";position:fixed;inset:-12vh -18vw;z-index:-1;pointer-events:none;
+ background-repeat:no-repeat;background-position:50% 43%;background-size:100% clamp(240px,58vh,620px);
+}
+body[data-reward-theme=azure]::before{
+ background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201000%20450%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220.15%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23c4cbd7%22%20stop-opacity%3D%22.06%22%2F%3E%3Cstop%20offset%3D%22.42%22%20stop-color%3D%22%23c4cbd7%22%20stop-opacity%3D%22.26%22%2F%3E%3Cstop%20offset%3D%22.67%22%20stop-color%3D%22%23a9b3c9%22%20stop-opacity%3D%22.13%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23a9b3c9%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M-140%20315C40%20300%20206%2079%20414%20135S702%20323%201140%2088L1140%20170C761%20366%20570%20228%20412%20190S109%20382%20-140%20388Z%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Cpath%20d%3D%22M-140%20340C72%20288%20235%2093%20415%20151S728%20330%201140%20105%22%20stroke%3D%22%23d0d7e3%22%20stroke-opacity%3D%22.22%22%20stroke-width%3D%2210%22%20fill%3D%22none%22%2F%3E%3Cpath%20d%3D%22M-140%20365C80%20316%20240%20149%20426%20193S725%20345%201140%20141%22%20stroke%3D%22%23c2cadd%22%20stroke-opacity%3D%22.09%22%20stroke-width%3D%2224%22%20fill%3D%22none%22%2F%3E%3C%2Fsvg%3E");
+ filter:blur(7px);animation:azure-wisp205 18s ease-in-out infinite alternate;
+}
+body[data-reward-theme=azure]::after{
+ background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201000%20450%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22w%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23e2e5ec%22%20stop-opacity%3D%22.03%22%2F%3E%3Cstop%20offset%3D%22.45%22%20stop-color%3D%22%23aeb9ce%22%20stop-opacity%3D%22.22%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23aab4c7%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M-140%20255C125%20122%20240%20309%20455%20216S835%2055%201140%20199L1140%20263C870%20100%20681%20173%20458%20270S120%20190%20-140%20335Z%22%20fill%3D%22url%28%23w%29%22%2F%3E%3Cpath%20d%3D%22M-140%20282C120%20151%20250%20322%20460%20235S839%2075%201140%20220%22%20fill%3D%22none%22%20stroke%3D%22%23d7dce6%22%20stroke-opacity%3D%22.13%22%20stroke-width%3D%229%22%2F%3E%3C%2Fsvg%3E");background-position:50% 49%;
+ filter:blur(13px);animation:azure-wisp205-secondary 23s ease-in-out infinite alternate;
+}
+@keyframes azure-wisp205{
+ from{transform:translate(-2vw,.7vh) scaleY(.93)}
+ to{transform:translate(2vw,-1.2vh) scaleY(1.07)}
+}
+@keyframes azure-wisp205-secondary{
+ from{transform:translate(2vw,-.8vh) scaleY(1.08)}
+ to{transform:translate(-2vw,1.6vh) scaleY(.92)}
+}
+body[data-reward-theme=azure].preboot::before,body[data-reward-theme=azure].preboot::after{visibility:hidden}
+body[data-reward-theme=azure] .brand h1{font-weight:400;letter-spacing:-.6px}
+body[data-reward-theme=azure] .brand p{font-weight:400;letter-spacing:1.35px}
+body[data-reward-theme=azure] h2{font-weight:350;letter-spacing:-.55px}
+body[data-reward-theme=azure] h3{font-weight:500}
+body[data-reward-theme=azure] .eyebrow{font-weight:500;letter-spacing:1.3px}
+body[data-reward-theme=azure] .score{font-weight:350;letter-spacing:-1.5px}
+body[data-reward-theme=azure] .wallet-number,body[data-reward-theme=azure] .metric strong{font-weight:400}
+body[data-reward-theme=azure] .card{
+ background:linear-gradient(115deg,#181c26b8,#11141d9e);border-color:#b9c4dd30;
+ box-shadow:0 1px 14px #0002;
+}
+body[data-reward-theme=azure] .metric{background:#161a24b8;border-radius:7px;border-color:#a7b5cd30}
+body[data-reward-theme=azure] .notice{background:#171b25b8;border-radius:6px}
+body[data-reward-theme=azure] .scorecard{background:linear-gradient(100deg,#b3c3e312,transparent);border-left:2px solid #bac7e2;box-shadow:none}
+body[data-reward-theme=azure] .field label{font-weight:500}
+body[data-reward-theme=azure] .btn:not(.primary),body[data-reward-theme=azure] .pill,body[data-reward-theme=azure] input,body[data-reward-theme=azure] select,body[data-reward-theme=azure] .seg button:not([aria-pressed=true]){
+ background:#131722c9;border-color:#a6b3cb45;
+}
+body[data-reward-theme=azure] .btn.primary,body[data-reward-theme=azure] .seg button[aria-pressed=true],body[data-reward-theme=azure] .pill[aria-pressed=true]{
+ background:#d4dce9;color:#151a25;border-color:#d4dce9;box-shadow:none;
+}
+body[data-reward-theme=azure] .btn:not(:disabled):hover{border-color:#b5c5e1;box-shadow:0 0 8px #b6c4e21a}
+body[data-reward-theme=azure] .sub-menu-item.btn{background:linear-gradient(90deg,#c8d3f014,transparent);box-shadow:none}
+body[data-reward-theme=azure] nav{background:linear-gradient(180deg,#10121be8,#0b0c13);border-top:1px solid #bfc9df30}
+body[data-reward-theme=azure] nav button{position:relative;font-weight:450;color:#9ca6b9}
+body[data-reward-theme=azure] nav button.active{color:#f0f3fc}
+body[data-reward-theme=azure] nav button.active svg{filter:drop-shadow(0 0 5px #b5c5f88c)}
+body[data-reward-theme=azure] nav button.active::before{content:"";position:absolute;left:29%;right:29%;top:1px;height:2px;border-radius:2px;background:#dbe4f5;box-shadow:0 0 8px #b5c5f8}
+body[data-reward-theme=azure] .reward-icon{border-radius:6px}
+@media(prefers-reduced-motion:reduce){body[data-reward-theme=azure]::before,body[data-reward-theme=azure]::after{animation:none}}
+
+body[data-reward-theme=azure].azure-motion-off::before,body[data-reward-theme=azure].azure-motion-off::after{animation:none}
