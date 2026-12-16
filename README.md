@@ -1,4 +1,4 @@
-# Out the Door v2.0.2 — cleanup and organization hotfix
+# Out the Door v2.0.3 — one Bob and construction cleanup
 
 ## Previous release: v2.0.1 — audio, vacuum and Meet Bob hotfix
 
@@ -218,3 +218,12 @@ Testing: JavaScript syntax checks and rendered Chromium tests using simulated In
 - Check-in has a compact available-points indicator; departure score remains unchanged.
 - Shop and Settings now have category pages. Existing controls, rewards, prices, history, local storage and feature-cycle preview permissions are retained. Developer Mode is still accessed by tapping the installed version seven times under Settings > About Out the Door.
 - Morning Time Study remains available; its export can also be reached from Data & Backups.
+
+## v2.0.3 — One Bob and construction cleanup
+- The original articulated Bob rig now supplies the Meet Bob portrait for every location, the stand, sale, startup cleanup, construction, lounge and walking character. Clothing and hard hat no longer change based on whereabouts. Vehicle art remains the existing simplified vehicle illustration.
+- Newly damaged buildings leave a persistent 24-piece rubble field on Check-in, including incomplete construction damage. Historical demolitions do not create new rubble. Drag the free front-end loader to scoop up to eight pieces, drive its bucket off the right edge, then reverse for another pass. Each dumped load is saved; undumped pieces return to the pile if the view is interrupted. The yard is a separate deterministic illustration of the demolished building's rubble rather than a continuation of the chaos physics bodies.
+- Hire Bob for 1 point (free in the existing reward test mode) to clear a rubble field. A paid job lasts up to about 18 seconds and adds $10 to Bob's fictional earnings, not to the user's points. The cost and job state are saved together; jobs finish if the application is closed beyond the deadline, and are not charged again. Bob's stand closes while he cleans and his profile reflects cleanup duty. Existing construction timer continues unchanged.
+- Ambient NPCs and customers now have randomized height, build, skin, hair, clothing, accessories and walking variants. Geoff and Zira have a dedicated joint walking encounter, with a leash and brief nervous pauses. Sleeping ambient cats enter, rest, rise/stretch and walk off-screen, rather than fading out. Ambient Off and reduced-motion restrictions remain.
+- Startup theme audio waits up to 450 ms for the AudioContext to enter running state, starting visuals and sound together. No permission prompt. If autoplay stays blocked, the intro plays silently, without queued or delayed startup sound. Settings audio toggle and theme replay remain. Browser/OS policy cannot be overridden by the app.
+- No new chaos events. All previous scoring, check-in study, rewards, preview permissions, and Developer Mode remain. New cleanup purchases and rubble state require v2.0.3 or later to restore; retain a pre-update backup if rolling back.
+- QA: syntax, mobile-sized rendered Chromium (simulated IndexedDB), shared Bob identity across location strings and actual profile/stand, random NPC variants, three-pass manual pointer cleanup, scroll release, paid cleanup debit and ledger validation, tab changes, job expiry recovery, ambient cat/Geoff-Zira journeys, mocked asynchronous audio resume/blocked fallback, real user-gesture audio context replay. No physical Android test, actual IndexedDB reload or service-worker deployment test.
