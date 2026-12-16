@@ -1,3 +1,22 @@
+# Out the Door v1.9.0 — Impact & motion refinement
+
+## Install
+Export a JSON backup first. Replace the nine files in the existing GitHub Pages repository, allow deployment to complete, then use Settings → Check for updates. Do not clear app or browser storage. Existing database name, schema, check-ins, purchases and scoring rules are unchanged.
+
+## Changes
+- Black Hole is a one-point, automatically restored cinematic rather than a duration-tier purchase. Visible UI and construction artwork spiral inward, followed by a black screen, a white screen, and Bob falling in and pressing Rebuild. An interrupted cinematic restores on reopening. Existing historical black-hole charges are preserved.
+- Partial destruction now targets visible cards, headings, labels, controls, navigation and building fragments. The relevant impact, collision, radius, or tap must occur before an object detaches. Fast falling debris may knock other objects loose. Rebuilding restores the original interface. Surviving controls are visually preserved but editing is paused during the physics sandbox, as in v1.8.
+- Wrecking Ball has a fixed pivot, visible chain, momentum, touch pull and release, adjustable chain length, tilt response and impact vibration when enabled. The swing is constrained to the viewport. Grab the ball itself rather than tapping arbitrary controls.
+- Ambient people and animals have articulated walk cycles; vehicle wheels rotate. A small dedicated lane above the navigation keeps them grounded and avoids covering functional controls. Activity remains low by default, non-interactive and optional. Bob's construction arrival is aligned with the site and remains exclusive of ambient appearances. Existing character artwork is stylized, not a verified likeness.
+- Two secret buildings and 45 new commentary lines (15 per voice). No new consumables.
+
+## QA and limits
+Desktop Chromium tests with simulated persistence: all 14 destruction effects launched and rebuilt; black-hole blackout, white phase and automatic rebuild; fireworks left some elements fixed after impact; pendulum touch release and impact; frozen heading fragmentation; ambient walking rig and evacuation; new building purchase, day off and state validation. JavaScript syntax checked. The collision system uses bounding-box/circle approximations, not a full polygon rigid-body engine. Actual Android frame rate, physical sensor feel, IndexedDB upgrade and service-worker deployment require device QA. All game spending is local and free in testing mode.
+
+---
+
+## Prior release notes
+
 # Out the Door v1.8.0 — Neighborhood & impact refinement
 
 ## Install
