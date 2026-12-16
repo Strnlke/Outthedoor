@@ -166,3 +166,8 @@ Seven working rewards. Test mode is on by default (toggle in Settings). Each fre
 - Export Time Study generates a separate Excel workbook with Daily log, Checkpoints, Averages and Read me sheets. Averages include complete workdays only, with actual shower / non-shower groups, sample count, mean, minimum and maximum; unknown shower status appears only in the all-workdays group. The existing regular check-in Excel export is unchanged. JSON backups now also contain study data; pre-study backups are accepted with an empty study. The study can remain available after 10 samples and never deletes automatically. Remove in a future release only after the user's confirmed export.
 - QA: Chromium with simulated database storage (localhost navigation blocked) verified real UI Now/Start/Skip, saved-state validation and simulated restore, old-format migration, off-day/incomplete/future-day exclusions, sample averages, and generated XLSX ZIP/XML contents. Actual Android persistence, service worker update and device download remain device QA items.
 - No new consumables, buildings, commentary, or themes; core features and normal reward pricing remain unchanged.
+
+## v1.9.3 — Checklist visibility hotfix
+- Show the full checklist before the study begins, as a read-only preview; customization remains available.
+- Open the study panel by default. Date limits, 10-workday goal and scoring remain unchanged.
+- Explicitly exclude pre-study dates from completed sample counts.
