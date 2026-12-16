@@ -1,3 +1,23 @@
+# Out the Door v1.9.1 — Physics & animation hotfix
+
+## Install
+Export your JSON backup. Upload all nine files to the same GitHub Pages repository and use Settings → Check for updates after deployment. Keep the same app origin and do not clear browser data.
+
+## Changes
+- Released rewards are locked to regular earned-point pricing. Existing free rentals retain their original expiry; all past purchases, free activations and construction history remain valid. Older backups are accepted and migrated to paid mode. No retroactive charges. The global free-testing and reset-trials controls are no longer exposed.
+- Partial destruction divides large panels into smaller, independently targetable pieces. Detached background tiles are lightweight and do not jam other loose pieces; direct impacts can still detach them. Controls remain separate.
+- Gravity uses pitch-corrected screen-axis projection, a lateral dead zone, and smoothing. Settings → Chaos physics includes calibrate and reset controls; hold the phone upright and level before calibrating. The calibration is stored locally. Physical sensor response depends on the device.
+- Bob's disaster body and building fragments originate at the actual construction site, not a fallback viewport position. For an off-screen construction site, the aftermath can scroll to it using View Bob / Back to event. Phone and photograph remain with Bob. Black Hole retains its intentional automatic-rebuild cinematic.
+- Bob's phone is angled against his ear, his family photo is held near his chest, and photo visits are more frequent. Cats stretch, climb down and walk off the screen at the end of ordinary site visits rather than disappearing. Disaster evacuation remains separate.
+- Core check-in, scoring, hygiene, history, export, backups, existing themes and all 14 destruction events retained. No new events, themes, buildings or commentary in this hotfix.
+
+## QA and limitations
+JavaScript syntax and targeted Chromium tests at a 412×830 mobile-size viewport passed: upright simulated gravity with large gamma, neutral calibration, save validation and paid-mode migration (preserved free rental and 20 records), off-screen site origin and scroll jump, photograph state, tiled partial firework destruction (max tested tile 95×71 px), and cat departure/removal. No page errors during these tests. A simulated storage adapter was required because localhost navigation is blocked in this environment. Actual IndexedDB persistence, GitHub Pages deployment, hardware sensor calibration and touch performance still require Android QA. Collision geometry remains approximate; partial destruction still pauses check-in editing until Rebuild. Off-screen construction aftermath uses a separate local physics region to avoid teleporting Bob into the current viewport.
+
+---
+
+## Earlier release notes
+
 # Out the Door v1.9.0 — Impact & motion refinement
 
 ## Install
@@ -137,3 +157,12 @@ Settings → App updates → Check for updates. If a newer release is found, tap
 
 ## Feature Shop (v1.2)
 Seven working rewards. Test mode is on by default (toggle in Settings). Each free activation lasts 24 hours and can be renewed after expiry without deducting points. Turning test mode off does not end an active trial. Paid rentals use earned scores minus costs; wallet may go negative if missed goals or later edits reduce earned points. No spending beyond balance; baseline and days off excluded. One equipped theme and voice at a time; pause or switch from the Shop, with expiry unchanged. Confetti on an on-time departure recorded for today, or via preview in Shop. Commentary appears after arrival on logged workdays. Rentals and test settings autosave in the existing IndexedDB record and are included in JSON backup/restore. Older backups without shop data remain valid; restoring replaces shop data too. Roaming pets and arcade are not implemented in this release.
+
+## v1.9.2 — Temporary Morning Time Study
+
+- From December 16, 2026, open the collapsible Morning Time Study on Check-in. The target is 10 completed workday samples, not a calendar deadline. Mark days off using the existing workday/day-off control; days off and incomplete study days do not count. Actual workdays can include weekends when you work them.
+- Use the normal wake, departure and arrival fields; they are reused without duplicate entry. Tap Now at the end of each checkpoint, optionally Start for a measured task duration, or Skip when not applicable. Edit times manually if needed. Checkpoints can be completed in any order; interval calculations use chronological finish times. If any checkpoint is missing, interval estimates are withheld. All times use local minute precision.
+- Add, remove or reorder custom checkpoints before logging a new study day. Each logged day's task list is preserved. Optional shower override and interruption notes are local-only. The study does not change scores, rewards, hygiene, or construction.
+- Export Time Study generates a separate Excel workbook with Daily log, Checkpoints, Averages and Read me sheets. Averages include complete workdays only, with actual shower / non-shower groups, sample count, mean, minimum and maximum; unknown shower status appears only in the all-workdays group. The existing regular check-in Excel export is unchanged. JSON backups now also contain study data; pre-study backups are accepted with an empty study. The study can remain available after 10 samples and never deletes automatically. Remove in a future release only after the user's confirmed export.
+- QA: Chromium with simulated database storage (localhost navigation blocked) verified real UI Now/Start/Skip, saved-state validation and simulated restore, old-format migration, off-day/incomplete/future-day exclusions, sample averages, and generated XLSX ZIP/XML contents. Actual Android persistence, service worker update and device download remain device QA items.
+- No new consumables, buildings, commentary, or themes; core features and normal reward pricing remain unchanged.
