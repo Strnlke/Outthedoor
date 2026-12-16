@@ -1,3 +1,16 @@
+# Out the Door v1.9.4 — Morning study & avatar refinements
+
+- Remove Bring Crumb downstairs and Clean up after Zira from the active study template, including when upgrading from older saves. Previously captured task snapshots, entries and notes remain in backups and the raw study export; retired rows are hidden in the daily UI and unlogged retired tasks do not block sample completion. The 10-workday target remains unchanged.
+- All three export types (study Excel, regular Excel, JSON backup) display a four-second dismissible confirmation when generation succeeds and a download is requested. Success requests a 45 ms vibration when vibration effects are enabled and supported by the browser. A generation failure displays an error instead. Browser download completion itself is not observable by this app.
+- Vehicle tires and hubs stay fixed to their axles; only centered spokes rotate. Their rate follows the crossing duration and vehicle wheel radius. Reverse travel mirrors the vehicle and wheel rotation together.
+- Programmatically drawn pet artwork updated using reference photos: lean striped Crumb, gray-point Zoey with a purple collar, and cream/white Zira with upright ears and two eye colors. Zira is slightly larger than the cats and pauses during background walks. Existing background encounter rate and construction-cat behavior remain intact. No photographs or generated sprites are bundled.
+- No new destruction events, themes, buildings, commentary or scoring changes. No reward price or core check-in changes.
+- QA: JavaScript syntax checks; mobile-sized Chromium with simulated database and download/vibration calls verified historical study snapshot preservation, seven-task future template, completed-workday count, export confirmations/errors and anchored wheels in motion. Browser navigation is blocked in the test environment, so real IndexedDB migration, hardware vibration, downloads and service-worker upgrade remain device QA items.
+
+Back up your data and deploy all nine files to the same site origin. Use Settings → Check for updates. Do not upload private backups to the public repository.
+
+---
+
 # Out the Door v1.9.1 — Physics & animation hotfix
 
 ## Install
