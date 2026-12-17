@@ -164,3 +164,14 @@ body[data-reward-theme=azure] .reward-icon{border-radius:6px}
 @media(prefers-reduced-motion:reduce){body[data-reward-theme=azure]::before,body[data-reward-theme=azure]::after{animation:none}}
 
 body[data-reward-theme=azure].azure-motion-off::before,body[data-reward-theme=azure].azure-motion-off::after{animation:none}
+
+/* Developer Mode offline activation */
+.qa-unlock-dialog{box-sizing:border-box;width:min(92vw,430px);max-height:90dvh;overflow:auto;padding:20px;border:1px solid var(--line);border-radius:16px;color:var(--text);background:var(--surface);box-shadow:0 18px 60px #0008}
+.qa-unlock-dialog::backdrop{background:#000a}
+.qa-unlock-form{display:grid;gap:10px}
+.qa-unlock-form h2,.qa-unlock-form p{margin:0}
+.qa-unlock-form label{font-weight:650;font-size:14px}
+.qa-unlock-form input{box-sizing:border-box;width:100%;min-width:0;font-family:ui-monospace,monospace;text-align:center;font-size:16px;color:inherit}
+.qa-request-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.qa-unlock-form .btn.full{margin:0}
+.qa-unlock-error{color:var(--bad);font-size:13px;min-height:1em}
