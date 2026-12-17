@@ -182,3 +182,6 @@ body.custom-boot-handoff>.ambient-actor,body.custom-boot-handoff>.bob-permanent-
 .boot-handoff-light{position:fixed;inset:0;z-index:290;pointer-events:none;overflow:hidden;will-change:opacity,transform}
 .boot-handoff-light.gold-light{inset:-15% -35%;background:linear-gradient(113deg,transparent 22%,#e5ae4020 36%,#ffe6a65c 48%,#c68d2630 58%,transparent 72%);mix-blend-mode:screen}
 .boot-handoff-light.midnight-light{background:radial-gradient(circle at 20% 14%,#eef4ffb0 0 1px,transparent 2px),radial-gradient(circle at 68% 20%,#d5c7f9b0 0 1px,transparent 2px),radial-gradient(circle at 41% 37%,#fff9 0 1px,transparent 2px),radial-gradient(circle at 82% 51%,#b8c9ffb0 0 1px,transparent 2px),radial-gradient(circle at 12% 72%,#e7d9ff99 0 1px,transparent 2px),radial-gradient(circle at 71% 79%,#ffffff90 0 1px,transparent 2px),radial-gradient(ellipse at 50% 10%,#8182db36,transparent 65%);mix-blend-mode:screen}
+
+/* Explicit retro module visibility independent of animation compositor. */
+[data-boot-retro-hidden]{visibility:hidden!important}

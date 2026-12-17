@@ -272,3 +272,10 @@ QA: Node syntax checks, isolated tab-transition logic tests (direction, cancella
 - Azure Edition: the background is revealed first, followed by a deliberate pause and a soft interface-wide fade.
 - Blocky Edition: slower stepped chunks reveal individual interface modules with a stagger, instead of the preceding rapid whole-screen clip.
 - Custom reveal animations clean themselves up on completion, page hiding, skip, exit from Developer Mode, a new intro, or a main-view replacement. Animation-disabled and reduced-motion paths remain unchanged. The cold-start sound policy remains silent. Deploy all nine files after exporting a JSON backup; cache/version 2.0.8, no database changes.
+
+
+## v2.0.9 — Startup lifecycle and Chief QA pass
+- All theme intros and planned transitions are preserved. One boot controller cancels old timers, overlays, animation handles and visibility flags on skip, replacement, backgrounding and interruption. Interrupted reveals replay when returning to the app. In QA only, returning after at least half a second in the background also replays the current theme's silent cold intro.
+- Retro uses explicit visibility per randomized module wave. Full redraws are deferred during handoffs; direct module replacements inherit their prior slot's elapsed reveal instead of ending the entire transition. This addresses the premature reveal path in v2.0.8.
+- On first launch, a one-time isolated three-hour Chief QA session starts automatically, replacing or extending a previous QA session without touching ordinary daily use or the 100 recovery codes. Its wall-clock deadline and grant-used marker persist locally; exit or expiry restores real data. Restore merges the grant-used marker with existing local history. The normal ten-minute restriction returns after the pass.
+- Back up your JSON, then deploy the nine files to the same URL. Database and backup schema unchanged; cache/version 2.0.9.
