@@ -261,3 +261,14 @@ QA: Node syntax checks, isolated tab-transition logic tests (direction, cancella
 - The disposable sandbox is saved separately in browser localStorage, with an admission deadline also recorded in real IndexedDB state. Reopening while both records match and the deadline is in the future restores the sandbox, including the currently tested theme and sound/animation preferences, before the normal cold-start animation runs. Cold opens remain silent as before.
 - Explicit Exit, expiry or stale/missing sandbox data discards the test snapshot and clears the real admission marker. The original real state remains separate; backups and updates stay protected in Developer Mode. The existing three-per-day allowance and Batch A code repository are unchanged. If browser storage is unavailable/full at admission, the attempt is not consumed; a subsequent sandbox-save failure is reported.
 - Deploy all nine files after exporting a JSON backup; database name/schema and backup format remain unchanged. Service worker cache and version: 2.0.7. The QA snapshot is disposable and not included in JSON exports.
+
+
+## v2.0.8 — Theme startup-to-interface transitions
+- The actual startup scenes, their duration, artwork and original audio are unchanged. 360 Edition retains the existing transition exactly. Graphite, Evergreen, Blueprint and Ember also retain their existing transition.
+- Retro: show the bare theme background for approximately one second after the intro fades, then reveal randomly shuffled interface modules in waves of one or two, with an old desktop-style snap into place.
+- Golden Morning: warm golden light sweeps across the dashboard as modules gently rise into place.
+- Midnight Observatory: stars briefly shimmer over the dark background while the modules resolve gradually from a quiet blur.
+- Paper & Ink: the central page gently uncurls with a subtle perspective bend; surrounding controls fade in.
+- Azure Edition: the background is revealed first, followed by a deliberate pause and a soft interface-wide fade.
+- Blocky Edition: slower stepped chunks reveal individual interface modules with a stagger, instead of the preceding rapid whole-screen clip.
+- Custom reveal animations clean themselves up on completion, page hiding, skip, exit from Developer Mode, a new intro, or a main-view replacement. Animation-disabled and reduced-motion paths remain unchanged. The cold-start sound policy remains silent. Deploy all nine files after exporting a JSON backup; cache/version 2.0.8, no database changes.
